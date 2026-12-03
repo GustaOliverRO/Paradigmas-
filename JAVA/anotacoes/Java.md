@@ -299,3 +299,17 @@ um dado objeto mais generico instanciado com um objeto
 menos generico, no tipo do objeto menos generico no 
 decorrer do código.
 
+## Padroes de Projeto (Design Patterns)
+- Tenta generalizar a estrutura geral do Paradigmas POO
+> **TIPOS**
+- **Criacionais(Creational)**, relacionado a criação de novas 
+instancias.
+- **Estruturais(Structural)**, como voce ira estruturar, relacionar 
+duas classes, usando interfaces, classes abstratas.
+- **Comporamentais(Behavioral)**, relaionadas a chamada de métodos, 
+como um método irá fazer a utilização do outro
+
+> Quando usar ? Em problemas estruturais, em complicações da base do 
+sistema.
+
+>
