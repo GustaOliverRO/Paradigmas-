@@ -1,0 +1,77 @@
+-- Resolução Simulado
+-- Questão 1
+ehTrianguloValido :: Int -> Int -> Int -> Bool
+ehTrianguloValido a b c
+ |testAB && testAC && testBC = True
+ | otherwise = False
+ where
+  somaAB = a + b
+  somaAC = a + c
+  somaBC = b + c
+  testAB = somaAB > c
+  testAC = somaAC > b
+  testBC = somaBC > a
+
+-- Questão 2
+somaIntervalo :: Int -> Int -> Int
+somaIntervalo a b
+ | a > b = 0
+ | otherwise =  a + somaIntervalo (a+1) b
+
+-- Questão 3
+divisores :: Int -> [Int]
+divisores n = [ x |x <- [1..n], mod n x == 0]
+
+// Questão 4
+public abstract class Conta{
+	// Atributos
+	protected String numero;
+	protected double saldo;
+	
+	// Construtor
+	public Conta(){}
+	public Conta(String numero, double saldo){
+		this.setNumero(numero);
+		this.setSaldo(saldo);
+	}
+	
+	// Getters and Setters
+	public String getNumero(){return this.numero;}
+	public double getSaldo(){return this.saldo;}
+	
+	public void setNumero(String numero){
+		this.numero = numero;
+	}
+	public void setSaldo(double saldo){
+		this.saldo = saldo;
+	}
+	
+	// Metodos
+	public abstract void cobrarTaxa();
+}
+
+public class ContaCorrente extends Conta{
+	
+	public ContaCorrente(String numero, double saldo){
+		super(numero,saldo);
+	}
+	
+	@Override
+	public void cobrarTaxa(){
+		this.setSaldo(this.getSaldo() - 12.5);
+	}
+}
+
+// Questão 5
+	public static double somaSaldos(List<Conta> contas){
+		double soma = 0;
+		for(Conta c : contas){
+			soma = soma + c.getSaldo();
+		}
+		return soma;
+	}
+--> Caso c seja um objeto da classe ContaCorrente, ocorre um polimorfismo de inclusão, pois é acessado um método de Conta, por um objeto ContaCorrente
+
+// Questão 6
+-> O programa querbra em tempo de execução, pois ao inserir elementos e não possuir esse metodo para representar a ordem da coleção treeset, o programa crasha, pois não terá uma referência para tal organização base, causando o erro ClassCastException.
+

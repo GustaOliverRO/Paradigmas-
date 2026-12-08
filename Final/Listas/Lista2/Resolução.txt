@@ -1,0 +1,176 @@
+-- Lista 2 (Original: Exercicios Java
+
+-- Questão 1
+public interface Tributavel{
+	public abstract double calcularImposto();	
+}
+
+public abstract class Servico{
+	// Atributos
+	protected String descricao;
+	protected double valorBase;
+	
+	//Construtor
+	public Servico(){}
+	
+	public Servico(String desc, double valor){
+		this.setDescricao(desc);
+		this.setValorBase(valor;
+	}
+	
+	// Getters and Setters
+	public String getDescricao(){return this.descricao;}
+	public double getValorBase(){return this.valorBase;}
+	
+	public void setDescricao(String descricao){
+		if(descricao != null)
+			this.descricao = descricao;
+		else
+			this.descricao = " ";
+	}
+
+	public void setValorBase(double valor){
+		if (valor >= 0)
+			this.valorBase = valor;
+		else
+			this.valorBase = 0;
+	}
+}
+
+
+public class Consultoria extends Servico implements Tributavel{
+	// Atributo
+	private int horas;
+	
+	//Construtor
+	public Consultoria(String descricao, double valor, int horas){
+		super(descricao,valor);
+		this.setHoras(horas);
+	}
+	
+	// Get and Set
+	public int getHoras(){return this.horas;}
+	
+	public void setHoras(int horas){
+		if(horas >= 0)
+			this.horas = horas;
+		else
+			this.horas = 0;
+	}	
+
+	public double calcularImposto(){
+		double imposto = this.getValorBase() * 0.15;
+		
+		if (this.getHoras() > 10)
+			imposto= imposto - 50.00;
+		if(imposto < 0)
+			imposto = 0;
+
+		return imposto;
+	}		
+}
+
+-- Questão 2
+public class Tarefa implements Comparable<Tarefa>{
+	// Atributo;
+	private String titulo;
+	private int prioridade;
+	
+	// Construtor
+	public Tarefa(String titulo, int prio){
+		this.setTitulo(titulo);
+		this.setPrioridade(prio);
+	}
+	
+	// Getters and Setters
+	public String getTitulo(){return this.titulo;}
+	public int getPrioridade(){return this.prioridade;}
+	
+	public void setTitulo(String titulo){
+		if (titulo != null)
+			this.titulo = titulo;
+		else
+			this.titulo = " ";
+	}
+	
+	public void setPrioridade(int prio){
+		if(1 <= prio && prio <= 5)
+			this.prioridade = prio;
+		else
+			this.prioridade = 1;
+	}
+	
+	@Override
+	public int compareTo(Tarefa outra){
+		if(this.getPrioridade() > outra.getPrioridade)
+			return 1;
+		if(this.getPrioridade() < outra.getPrioridade)
+			return -1;
+		return this.titulo.compareTo(outra.titulo);
+	}
+}
+
+-- Questão 3
+-- Me perdi na Organização, preciso que revise para mim os três conteudos de desings patherns
+
+public interface Notificacao {
+	public abstract void enviar(String msg);
+}
+
+public abstract Notificador {
+	protected abstract Notificacao criarNotificacao();
+	
+	public void alertarUsuario(String msg)
+}
+public class EmailNotificacao extends Notificador{
+	
+}
+
+public class SmsNotificacao extends Notificador{
+
+}
+
+--- Serão feitas depois
+-- Questão 3
+-- Questão 4
+-- Questão 5
+---
+
+
+-- Questão 6
+Polimorfismo universal de inclusão ocorre na linha 2 (ao adicionar na lista de Serviços um objeto do tipo Consultoria), polimorfismo universal paramétrico ocorre na linha 1 (no generics de List) e o polimorfismo adhoc de coerção ocorre na linha3 (ao um int ser atribuído a um double).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
