@@ -1,0 +1,96 @@
+-> Prova 3 (Refatorada)
+-- Questão 1
+-> Lazy evaluation é uma estruturação da linguagem onde somente são realizados cálculos, caso seja realmente necessário, dessa forma evitando gastos computacionais desnecessários.
+take 4 [2*x| x<-[1..]]
+[2,4,6,8]
+Logo, somente será calculado os 4 valores necessário, podendo assim trabalhar com listas infinitas na linguagem.
+
+-- Questão 2
+pertence :: a -> [a] -> Bool
+pertence _ [] = False
+pertence analise (h:t)
+ | analise == h = True
+ | otherwise = pertence analise t
+
+-- Questão 3
+module Principal where
+
+main :: IO 
+main ()
+ input = getLine()
+ putStrLn ("Oi, " ++ input)
+
+--- Correção
+main :: IO ()
+main = do
+ putStrLN "Digite seu nome:"
+ input <- getLine
+ putStrLn ("Oi, " ++ input)
+
+// Questão 4
+public interface Ouvinte {
+
+	public abstract void notificar(String evento);
+
+}
+
+public class CentralEventos implements Ouvinte{
+	// Atributos
+	public List<Ouvintes> ouvintes;
+	
+	// Construtor
+	public CentralEventos(){
+		this.ouvintes = new ArrayList();
+	}
+
+	public void inscrever (Ouvinte pessoa){
+		this.ouvintes.add(Ouvinte pessoa);
+		this.publicar("Novo Inscrito");
+	}
+	
+	public void publicar(String evento){
+	
+		for(Ouvintes e : ouvintes)
+			this.notificar(evento);
+	}
+	
+	@Override
+	public void notificar (String evento){
+
+		System.out.println(evento);
+	}
+}
+
+
+-- Questão 5
+
+public class LogOuvinte implements Ouvinte extends CentralOuvintes{
+
+	@Overload
+	public void inscrever (){
+		super.inscrever();
+		System.out.print("[LOG] " );
+	}
+}
+
+-- Questão 6
+-> Sobrecarga refere-se a quando temos o mesmo métodos com diferença assinaturas de parametros, podendo haver diferente tipos de implementações levando a relação dos parametnros da determinada chamada. Sobreescrita, refere-se a implementação de um método abstrato ou quando você precisa alterar a ação de um método concreto herdado de outra classe, desta forma podendo manter ou alterar totoalmente a ação do método.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

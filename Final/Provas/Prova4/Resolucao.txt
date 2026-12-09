@@ -1,0 +1,127 @@
+-> Prova 4 (Refatorada) Resolução
+
+-- Questão 1
+potencia :: Int -> Int -> Int
+potencia _ 0 = 1
+potencia x 1 = x
+potencia x a = x * potencia x (a-1)
+
+-- Questão 2
+paresNoIntervalo :: Int -> Int -> [Int]
+paresNoIntervalo a b = [x| x <- [menor .. maior], mod x 2 == 0]
+ where
+  (menor,maior)
+   | a<= b = (a,b)
+   | otherwise = (b,a)
+   
+   
+-- Questão 3
+--           (nome  ,    p1,    p1)
+type Aluno = (String, Float, Float)
+aprovadosMedia :: [Aluno] -> [String]
+aprovadosMedia lista = [nome|(nome,p1,p2) <- lista, (p1 + p2) / 2 >= 7.0]
+
+
+// Questão 4
+public interface Autenticavel{
+	
+	public abstract boolean autenticar(String senha);
+
+}
+
+public abstract class Usuario{
+	// Atributos
+	private String login;
+	private String senhaHash;
+	
+	// Construtor
+	public Usuario (){}
+	public Usuario (String login, String senhaHash){
+		this.setLogin(login);
+		this.setSenhaHash(senhaHash);	
+	}
+	
+	// Getters and Setters
+	public String getLogin(){return this.login;}
+	public String getSenhaHash(){return this.senhaHash;}
+	
+	public void setLogin(String login){
+		if(login != null)
+				this.login = login;
+		else
+			System.out.println("Login Inválido");	
+	}
+	
+	public void setSenhaHash(String senha){
+	
+		if (senha != null)
+			this.senhaHash = senha;
+		else
+			System.out.println("Senha Inválida");
+	}
+}
+
+public class Administrador extends Usuario implements Autenticavel,Comparable<Administrador>{
+	//Atributos
+	private int nivelAcesso;
+	
+	// Contrutores
+	public Administrador(){}
+	public Administrador(String login, String senha, int nivelAcesso){
+		super(login,senha);	
+		this.setNivelAcesso(nivelAcesso);
+	}
+	
+	//Get and Set
+	public int getNivelAcesso(){return this.nivelAcesso;}
+	
+	// Menor 1, Maior (mais acesso) 5
+	public void setNivelAcesso(int nivel){
+	
+		if(1 <= nivel && nivel <= 5)
+			this.nivelAcesso = nivel;
+		else
+			this.nivelAcesso = 1;
+	}
+	
+	@Override
+	public boolean autenticar(String senha){
+			
+		if(this.getSenhaHash().compareTo(senha) == 0)
+			return true;
+		else
+			return false;	
+	}
+	
+	@Override
+	public int compareTo(Administrador outro){
+		return Integer.compare(this.nivelAcesso, outro.nivelAcesso);
+	}
+}
+
+// Questão 5
+	public int contaAutenticaveis(ArrayList<Usuario> usuarios, String senha){
+	
+		int total = 0;
+		for(Usuario adm : usuarios)
+			if(adm instanceof Autenticavel){
+				Autenticavel aut = (Autenticavel) adm;
+				if(aut.autenticar(senha))
+					total++;
+			}
+		return total;
+	}
+
+// Questão 6
+Obs: poderia ter sido mais genérico na criação do enunciado, o mesmo da a resposta.
+
+(a) Usar o padrão Adapter, pois a função dele é conectar APIs que não possuem nenhum vínculo direto (herança), dessa forma usando polimorfismo e composição;
+
+(b) Usar o padrão Observer, criando uma classe que irá notificar caso uma dada ação aconteça, neste caso, o estoque de um produto acabar;
+
+(c) Usar o padrão Factory Method, irá desvincular a instanciação da classe mais especializadas e delegar para uma superclasse que terá somente essa função de instanciação usando o polimorfismo de inclusão para tal ação, podendo assim facilitar uma possível refatoração de código e até mesmo novas inserções de inimigos no jogo.
+
+
+
+
+

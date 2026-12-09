@@ -1,0 +1,144 @@
+Prova 5 (Refatorada) - Resolução
+
+-- Questão 1
+contaMaiores:: Int -> [Int] -> Int
+contaMaiores _ [] = 0
+contaMaiores k (h:t)
+ | (h > k) = 1 + contaMaiores k t
+ | otherwise = contaMaiores k t
+ 
+-- Questão 2
+-- Representa (nome, precoUnitario, quantidade)
+type Produto = (String, Double, Int)
+
+somaLista :: [Double] -> Double
+somaLista [] = 0.0
+somaLista (h:t) = h + somaLista t
+
+valorTotalEstoque :: [Produto] -> Double
+valorTotalEstoque produtos = somaLista valores
+ where
+  valores = [precoUni * fromIntegral qtd |(_,precoUni,qtd)<-produtos]
+  
+-- Questão 3
+filtraPares :: [Int] -> [Int]
+filtraPares lista = [x | x <- lista, mod x 2 == 0]
+
+filtrarParesPositivos :: [Int] -> [Int] 
+filtrarParesPositivos numeros = filtraPares lista
+ where
+  lista = filter (>=0) numeros
+
+// Questão 4
+public abstract class Veiculo {
+	// Atributos
+	protected String placa;
+	protected double velocidadeAtual;
+	
+	// Construtores
+	public Veiculo() {}
+	
+	public Veiculo(double velocidade, String placa){
+		this(placa,velocidade);
+	}
+	
+	public Veiculo(String placa, double velocidade){
+		this.setPlaca(placa);
+		this.setVelocidadeAtual(velocidade);	
+	}
+
+	// Getters and Setters
+	public String getPlaca(){return this.placa;}
+	public double getVelocidadeAtual(){return this.velocidadeAtual;}
+	
+	public void setPlaca(String placa){
+		if(placa != null && placa.length() == 8)
+			this.placa = placa;
+		else
+			System.out.println("Placa inválida");
+	}
+	
+	public void setVelocidadeAtual(double velocidade){
+	
+		if(velocidade >= 0)
+			this.velocidadeAtual = velocidade;
+		else
+			System.out.println("Velocidade Inválida");
+	}
+	
+	public abstract void acelerar(double incremento);
+}  
+
+public class CarroEletrico extends Veiculo{
+	// Atributo;
+	private int bateria;
+	
+	// Construtores
+	public CarroEletrico() {}
+	
+	public CarroEletrico(String placa, double velocidade, int bateria){
+	
+		super(placa, velocidade);
+		this.setBateria(bateria);	
+	}
+	
+	public CarroEletrico(String placa, int bateria, double velocidade){
+		this(placa,velocidade,bateria);
+	}
+	
+	// Get and Set
+	public int getBateria(){return this.bateria;}
+	
+	public void setBateria(int bateria){
+	
+		if(0 <= bateria && bateria <= 100)
+			this.bateria = bateria;
+		else {
+			this.bateria = 0;
+			System.out.println("Bateria Descarregada");
+		}
+	}
+	
+	@Override
+	public void acelerar(double incremento){
+		if (this.getBateria() > 0){
+			this.setVelocidadeAtual(this.getVelocidadeAtual() + incremento);
+			this.setBateria(this.getBateria() - 5);
+		}
+	}
+}
+
+// Questão 5
+
+	public static double acelerarTodos(List<Veiculo> veiculos, double incremento){
+		double somaVelocidades = 0.0;
+		for(Veiculo v : veiculos){
+			v.acelerar(incremento);
+			somaVelocidades = somaVelocidades + v.getVelocidadeAtual();
+		}
+		return somaVelocidades;		
+	}
+-> Ocorre na chamada do método acelerar, pois é um método implementado pelas subclasses de veiculo, mas que é chamada apartir da superclasse Veiculo, assim acarretando no polimorfismo de inclusão.
+
+// Questão 6
+(a) A primeira é que ArrayList permite repetição, adicionando sempre o novo elemento, enquanto o HashSet não permite repetição, somente adicionando caso o objeto a ser adicionado não esteja no HashSet, usando uma função de comparação dos elemenos ou um chave.
+
+(b) Por meio da criação do metódo notificação que será implementado pela classe superclasse e herda pelas subclasses que são serão notificadas, usando um for-each e percorendo uma coleção dos objetos a serem notificados usa-se o polimorfismo de coersão e de sobrecarga para realizar esse design patterns
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
