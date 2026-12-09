@@ -1,0 +1,83 @@
+-- Resolução Prova2 (Refatorada)
+
+-- Questão 1
+primeiroOuZero :: [Int] -> Int
+primeiroOuZero [] = 0
+primeiroOuZero (h:_) = h
+
+-- Questão 2
+-- (nome, preco, qtd)
+type Item = (String, Double, Int) 
+subtotalItens :: [Item] -> [Double]
+subtotalItens itens = [ x * fromIntegral y | (_,x,y) <- itens]
+
+-- Questão 3 
+filtrarAcimaDe :: Float -> [Float] -> [Float] 
+filtrarAcimaDe _ [] = []
+filtrarAcimaDe limite (h:t)
+ | valido = h : filtrarAcimaDe limite t
+ | otherwise = filtrarAcimaDe limite t
+ where
+  valido = h > limite
+
+-- Questão 4
+public interface Transporte {
+	public abstract void entregar();
+}
+public abstract Logistica {
+
+	public void fabric(){
+		return new Transporte();
+	}
+
+	public void entregar(){
+		
+	}	
+}
+
+public class Caminhao extends Logistica{
+
+}
+
+public class Moto extends Logistica{
+
+}
+
+-- Questão 5
+
+public interface TemperaturaCelsius {
+	
+	public abstract double getCelsius();
+
+}
+
+public abstract class SensorFahrenheit {
+	
+	public double lerFahrenheit();
+
+}
+
+public class AdaptadorFahrenheit implements TemperaturaCelsius extends SensorFahrenheit{
+	
+	public double Adptee (){
+		return (this.lerFahrenheit - 32) * (5/9);
+	}
+}
+
+
+-- Questão 6
+-> Uma das diferença é o tempo de acesso, ou seja, dependendo do que for estruturado uma será mais adequado do que a outra, a exemplo de arrayList ter O(1) para acesso enquanto linkedList tem acesso O(1) para as pontas e O(n) para valores localizado dentro da lista. A segunda diferença é a recomendação para projetos onde possui alto frequencia de inserção, sendo muito mais rápido de inserir na linkedList O(1), enquanto no arrayList O(n)
+
+-> Em relação a classe abstrata e interface, interface leva consigo o contrato, ou seja, caso uma classe use implements a interface, ela é obrigada desenvolver todos os métodos abstratos presentes na interface, por causa deste contrato, enquanto em classe abstrata (extends) não é obrigatório desenvolver todas os métods abstratos naquele momento. Um segundo ponto é a estrutura, interface não contém atributos e somente métodos abstratos, enquanto, classe abstrata contém atributos, metodos concretos (getters, setters e ações) desenvolvidos e um a mais metodos abstratos.
+
+
+
+
+
+
+
+
+
+
+
+

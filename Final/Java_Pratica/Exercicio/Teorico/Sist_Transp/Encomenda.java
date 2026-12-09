@@ -1,4 +1,4 @@
-public class Encomenda implements Rastreavel extends Comparable<Encomenda>{
+public abstract class Encomenda extends Comparable implements Rastreavel{
     // Atributos
     protected String codigo;
     protected double pesoKg;
@@ -7,22 +7,14 @@ public class Encomenda implements Rastreavel extends Comparable<Encomenda>{
     // Construtor
     public Encomenda (){}
 
-    private Encomenda(String codigo){
-        this.codigo = this.setCodigo(codigo);
-    }
-
-    private Encomenda(double pesoKg){
+    private Encomenda(double pesoKg, double distKM){
         this.pesoKg = this.setPesoKG(pesoKg);
-    }
-
-    private Encomenda(double distKm){
         this.distanciaKm = this.setDistanciaKm(distKm);
     }
 
     public Encomenda(String codigo, double pesoKg, double distKm){
-        this(codigo);
-        this(pesoKg);
-        this(distKm);
+        this(pesoKg,distKm);
+        this.codigo = this.setCodigo(codigo);
     }
 
     // Getters and Setters
@@ -35,14 +27,14 @@ public class Encomenda implements Rastreavel extends Comparable<Encomenda>{
             this.codigo = codigo;
     }
 
-    public setPesoKG(double peso){
+    public void setPesoKG(double peso){
         if (peso >= 0)
             this.pesoKg = peso;
         else
             this.pesoKg = 0;
     }
 
-    public setDistanciaKm(double dist){
+    public void setDistanciaKm(double dist){
         if (dist >= 0)
             this.distanciaKm = dist;
         else
